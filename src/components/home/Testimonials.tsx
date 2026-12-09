@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { cn } from '@/lib/format'
 import { Reveal } from '@/components/ui/Reveal'
 import { Button } from '@/components/ui/Button'
@@ -6,7 +6,6 @@ import { Icon } from '@/components/ui/Icon'
 import { Stars } from '@/components/ui/Stars'
 import { ReviewDialog } from './ReviewDialog'
 import { SectionHead } from './SectionHead'
-import { TESTIMONIALS } from '@/data/testimonials'
 import { quitarResena, useResenasLocales, type Resena } from '@/lib/resenas'
 
 const PASO = 4
@@ -19,14 +18,16 @@ export function Testimonials() {
   const [visibles, setVisibles] = useState(PASO)
   const locales = useResenasLocales()
 
-  const todas: Resena[] = useMemo(
-    () => [...locales, ...TESTIMONIALS.map((t, i) => ({ id: `t-${i}`, ...t }))],
-    [locales],
-  )
+  const todas: Resena[] = locales
 
   return (
     <section className="page-x pb-4 pt-12 sm:pt-16" aria-labelledby="clientes">
       <SectionHead id="clientes" eyebrow="Reseñas" title="Lo que dicen nuestros clientes" />
+      {todas.length === 0 && (
+        <p className="surface px-6 py-8 text-center text-[14.5px] text-index">
+          Todavía no hay reseñas publicadas.
+        </p>
+      )}
       <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
         {todas.map((t, i) => (
           <li key={t.id} className={cn('w-[84%] shrink-0 snap-center md:w-auto', i >= visibles && 'md:hidden')}>

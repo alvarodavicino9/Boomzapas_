@@ -1,5 +1,4 @@
 import type { Producto, StockTalle } from '@/types'
-import { fotoDeModelo, MODELOS_ORIGINALES } from '@/data/fotosCatalogo'
 import { fotosDeModelo, MODELOS_DRIVE, OTROS_MODELOS } from '@/data/modelosDrive'
 
 const TALLES = ['35', '36', '37', '38', '39', '40', '41', '42', '43', '44']
@@ -26,7 +25,6 @@ const MISMO_ID: Record<string, number> = {
   'Nike SB Dunk Total White': 33,
   'Adidas Samba White Green': 34,
 }
-const REEMPLAZADOS = new Set(Object.values(MISMO_ID))
 const NUEVOS = new Set([32, 33, 34, 35])
 
 let siguienteId = 36
@@ -47,25 +45,11 @@ const conFotosDeEstudio: Producto[] = MODELOS_DRIVE.map((m) => {
 })
 
 /**
- * Catálogo mientras la tienda esté sin conexión al servidor (modo local).
- *
- * 1. Los modelos con fotos de estudio (Drive) + el New Balance 740 de las primeras fotos del negocio.
- * 2. Los modelos de la página anterior que todavía no tienen fotos de estudio: quedan OCULTOS para que
- *    la tienda se vea pareja. Siguen en el panel (Productos → Ocultos) y se pueden volver a mostrar.
- * Los precios son de referencia.
+ * Catálogo de la tienda: los modelos con fotos de estudio (Drive) + el New Balance 740 de las primeras fotos del negocio.
+ * Los modelos viejos de la página anterior (fotos con la zapatilla en la mano) se sacaron.
+ * Los precios son de referencia: desde el panel se cambian y se guardan en Supabase.
  */
 export const MOCK_PRODUCTOS: Producto[] = [
   ...conFotosDeEstudio,
   { ...OTROS_MODELOS[0], id: 35, descripcion: '', stock: stockDe(35), nuevo: true },
-  ...MODELOS_ORIGINALES.map<Producto>((m, i) => ({
-    id: i + 1,
-    nombre: m.nombre,
-    marca: m.marca,
-    categoria: m.categoria,
-    precio: m.precio,
-    imagenes: [fotoDeModelo(m.nombre)],
-    descripcion: '',
-    stock: stockDe(i + 1),
-    oculto: true,
-  })).filter((p) => !REEMPLAZADOS.has(p.id)),
 ]
