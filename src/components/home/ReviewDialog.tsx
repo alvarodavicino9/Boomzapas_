@@ -6,7 +6,6 @@ import { Stars } from '@/components/ui/Stars'
 import { useProductos } from '@/context/ProductsContext'
 import { enviarResena } from '@/lib/resenas'
 import { cn } from '@/lib/format'
-import { waLink } from '@/lib/whatsapp'
 
 const MIN = 15
 const MAX = 400
@@ -70,30 +69,14 @@ export function ReviewDialog({ open, onClose }: ReviewDialogProps) {
           </span>
           <h3 className="display-section mt-5 !text-[1.5rem]">¡Gracias, {done.user}!</h3>
           <p className="body-text mx-auto mt-3 max-w-sm">
-            Tu reseña quedó guardada. Para que la publiquemos en la página, mandanosla por WhatsApp y la revisamos.
+            Recibimos tu reseña. La revisamos y en poco tiempo aparece en la página. Mientras, la ves marcada como “en revisión”.
           </p>
           <div className="mt-6 flex justify-center">
             <Stars value={done.rating} size={22} />
           </div>
           <div className="mt-8 grid gap-3">
-            <Button
-              size="lg"
-              full
-              href={waLink(
-                [
-                  'Hola Boom Zapas. Quiero dejar mi reseña:',
-                  '',
-                  `⭐ ${done.rating}/5${done.model ? ` · ${done.model}` : ''}`,
-                  `“${done.text}”`,
-                  `— ${done.user}`,
-                ].join('\n'),
-              )}
-            >
-              <Icon name="whatsapp" size={18} />
-              Enviar por WhatsApp
-            </Button>
-            <Button variant="outline" full onClick={onClose}>
-              Cerrar
+            <Button size="lg" full onClick={onClose}>
+              Listo
             </Button>
           </div>
         </div>
