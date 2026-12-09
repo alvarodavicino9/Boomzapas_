@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { Card, Field, PageTitle } from './ui'
 import { Flyer } from './Flyer'
+import { Accesos } from './Accesos'
 import { useUI } from '@/context/UIContext'
 import { descargarBlob, descargarCSV, agruparClientes, metodoLabel, totalStock } from '@/lib/adminStats'
 import { exportarRespaldo, type PedidoAdmin } from '@/lib/adminStore'
@@ -284,7 +285,7 @@ function Datos() {
   )
 }
 
-export function Herramientas({ pedidos, productos }: { pedidos: PedidoAdmin[]; productos: Producto[] }) {
+export function Herramientas({ pedidos, productos, email }: { pedidos: PedidoAdmin[]; productos: Producto[]; email: string }) {
   const enlaces = useMemo(
     () => [
       { t: 'Ver la tienda', h: '/', i: 'store' as const, interno: true },
@@ -303,6 +304,7 @@ export function Herramientas({ pedidos, productos }: { pedidos: PedidoAdmin[]; p
         <DatosCobro />
         <Exportar pedidos={pedidos} productos={productos} />
         {MODO_DEMO && <Datos />}
+        <Accesos miMail={email} />
         <Card title="Accesos rápidos">
           <ul className="grid gap-2 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             {enlaces.map((e) => (

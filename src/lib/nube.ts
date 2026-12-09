@@ -13,7 +13,14 @@ let cliente: Promise<SupabaseClient> | null = null
 export function nube(): Promise<SupabaseClient> {
   cliente ??= import('@supabase/supabase-js').then(({ createClient }) =>
     createClient(SUPABASE_URL, SUPABASE_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'bz_panel_sesion' },
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        // lee la sesión del link del mail de "olvidé mi contraseña" (llega en la dirección, después de #)
+        detectSessionInUrl: true,
+        flowType: 'implicit',
+        storageKey: 'bz_panel_sesion',
+      },
     }),
   )
   return cliente

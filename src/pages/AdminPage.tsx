@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AdminLogin } from '@/components/admin/AdminLogin'
+import { AdminLogin, NuevaClave } from '@/components/admin/AdminLogin'
 import { Resumen } from '@/components/admin/Resumen'
 import { Pedidos } from '@/components/admin/Pedidos'
 import { Productos } from '@/components/admin/Productos'
@@ -42,7 +42,7 @@ interface Destino {
 }
 
 export default function AdminPage() {
-  const { estado, token, email, entrar, logout } = useAdminToken()
+  const { estado, token, email, avisoLink, entrar, recuperar, guardarClave, logout } = useAdminToken()
   const { toast } = useUI()
   const [destino, setDestino] = useState<Destino>({ tab: 'resumen', nonce: 0 })
   const [mas, setMas] = useState(false)
@@ -106,7 +106,8 @@ export default function AdminPage() {
         <p className="label animate-pulse text-index">Abriendo el panel…</p>
       </div>
     )
-  if (!token) return <AdminLogin onEntrar={entrar} />
+  if (estado === 'nueva-clave') return <NuevaClave email={email} onGuardar={guardarClave} onCancelar={logout} />
+  if (!token) return <AdminLogin onEntrar={entrar} onRecuperar={recuperar} avisoInicial={avisoLink} />
 
   const badge = (id: AdminTab) => (id === 'pedidos' ? pendientes : id === 'productos' ? alertas : id === 'resenas' ? resenasPendientes : 0)
   const actual = SECCIONES.find((s) => s.id === destino.tab)!
@@ -244,7 +245,7 @@ export default function AdminPage() {
             )}
             {destino.tab === 'clientes' && <Clientes pedidos={data.pedidos} />}
             {destino.tab === 'resenas' && <Resenas />}
-            {destino.tab === 'herramientas' && <Herramientas pedidos={data.pedidos} productos={data.productos} />}
+            {destino.tab === 'herramientas' && <Herramientas pedidos={data.pedidos} productos={data.productos} email={email} />}
           </div>
         </main>
       </div>
