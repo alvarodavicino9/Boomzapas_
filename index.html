@@ -113,6 +113,28 @@
         ]
       }
     </script>
+    <!-- Google Analytics (GA4): mide visitas y páginas vistas de la tienda. El panel /admin no se mide. -->
+    <script>
+      (function () {
+        var ID = 'G-0QF1MHXJ0R';
+        function esPanel() { return /^\/admin(\/|$)/.test(location.pathname); }
+        if (esPanel()) return;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', ID);
+        // Si desde la tienda se entra al panel sin recargar la página, se deja de medir.
+        ['pushState', 'replaceState'].forEach(function (k) {
+          var orig = history[k];
+          history[k] = function () { var r = orig.apply(this, arguments); window['ga-disable-' + ID] = esPanel(); return r; };
+        });
+        addEventListener('popstate', function () { window['ga-disable-' + ID] = esPanel(); });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+        document.head.appendChild(s);
+      })();
+    </script>
   </head>
   <body>
     <!-- Base que se ve antes de que cargue la página (React la reemplaza al arrancar). No depende del CSS ni del JavaScript. -->
